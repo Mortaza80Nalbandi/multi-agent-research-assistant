@@ -2,10 +2,33 @@ from pydantic import BaseModel, Field
 from langchain_openai import ChatOpenAI
 
 
+import os
+
+from dotenv import load_dotenv
+from langchain_openai import ChatOpenAI
+
+load_dotenv()
+
 llm = ChatOpenAI(
-    model="gpt-4o-mini",
-    temperature=0
+    model=os.getenv(
+        "OPENAI_MODEL",
+        "gpt-4o-mini"
+    ),
+    api_key=os.getenv(
+        "OPENAI_API_KEY",
+        "your_openai_api_key"
+    ),
+    temperature=0,
+    base_url="https://api.metisai.ir/api/v1/wrapper/metis" #WE ARE USING METIS API
 )
+# uncomment below code if using official OPENAI Api
+# llm = ChatOpenAI(
+#     model=os.getenv(
+#         "OPENAI_MODEL",
+#         "gpt-4o-mini"
+#     ),
+#     temperature=0
+# )
 class ResearchPlan(BaseModel):
     queries: list[str] = Field(
         description="Three to four focused research queries"
